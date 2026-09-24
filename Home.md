@@ -18,3 +18,10 @@ for table in (pbar := tqdm(df_tables['table'].values)):
 
 
 
+# download
+df = pd.read_parquet(f"{base}/{table}.parquet")
+
+# save as lakehouse table
+spark.createDataFrame(df).write.mode('overwrite').saveAsTable(table)
+
+
